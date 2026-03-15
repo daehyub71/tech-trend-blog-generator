@@ -1,0 +1,92 @@
+# 뉴스 카테고리 정의
+categories:
+  ai_model:
+    name: "AI 모델"
+    display: "모델 전쟁: 더 빠르거나, 더 똑똑하거나"
+    keywords:
+      - "GPT"
+      - "Claude"
+      - "Gemini"
+      - "Llama"
+      - "LLM"
+      - "foundation model"
+      - "language model"
+      - "transformer"
+      - "reasoning"
+      - "benchmark"
+
+  ai_agent:
+    name: "AI 에이전트"
+    display: "에이전트 AI의 시대"
+    keywords:
+      - "agent"
+      - "agentic"
+      - "autonomous"
+      - "tool use"
+      - "function calling"
+      - "MCP"
+      - "orchestration"
+
+  hardware:
+    name: "하드웨어/인프라"
+    display: "하드웨어와 비용 혁신"
+    keywords:
+      - "GPU"
+      - "NVIDIA"
+      - "TPU"
+      - "chip"
+      - "datacenter"
+      - "inference"
+      - "training"
+      - "Blackwell"
+
+  dev_tools:
+    name: "개발자 도구"
+    display: "개발자를 위한 도구 & 인프라"
+    keywords:
+      - "Copilot"
+      - "IDE"
+      - "code"
+      - "developer"
+      - "API"
+      - "SDK"
+      - "framework"
+      - "library"
+      - "open source"
+
+  cloud:
+    name: "클라우드/플랫폼"
+    display: "클라우드 & 플랫폼"
+    keywords:
+      - "AWS"
+      - "Azure"
+      - "GCP"
+      - "cloud"
+      - "SaaS"
+      - "platform"
+      - "serverless"
+
+  business:
+    name: "비즈니스/투자"
+    display: "비즈니스 & 투자"
+    keywords:
+      - "funding"
+      - "investment"
+      - "valuation"
+      - "acquisition"
+      - "IPO"
+      - "revenue"
+      - "startup"
+      - "투자"
+      - "인수"
+
+  research:
+    name: "연구/논문"
+    display: "연구 & 논문"
+    keywords:
+      - "paper"
+      - "research"
+      - "arxiv"
+      - "study"
+      - "breakthrough"
+      - "SOTA"

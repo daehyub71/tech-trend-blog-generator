@@ -1,0 +1,65 @@
+name: Daily News Collection
+
+on:
+  schedule:
+    # 매일 오전 8시 KST (UTC 23:00, 전날)
+    - cron: '0 23 * * *'
+  workflow_dispatch:  # 수동 실행 가능
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run daily collection
+        run: |
+          python scripts/collect_news.py --days 1 --save --verbose
+        env:
+          TZ: Asia/Seoul
+
+      - name: Build vector DB
+        run: |
+          DATE=$(TZ=Asia/Seoul date +%Y-%m-%d)
+          JSON_FILE="data/collected/$(TZ=Asia/Seoul date +%Y/%m)/${DATE}.json"
+
+          if [ -f "$JSON_FILE" ]; then
+            python scripts/build_vector_db.py --from-json "$JSON_FILE" --verbose
+          else
+            echo "No JSON file found for ${DATE}, skipping vector DB build"
+          fi
+        env:
+          TZ: Asia/Seoul
+          EMBEDDING_BACKEND: huggingface
+          HF_API_TOKEN: ${{ secrets.HF_API_TOKEN }}
+
+      - name: Commit collected data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          DATE=$(TZ=Asia/Seoul date +%Y-%m-%d)
+
+          git add data/collected/ data/vector_db/ data/database/
+
+          # 변경사항이 있을 때만 커밋
+          if git diff --staged --quiet; then
+            echo "No new data collected"
+          else
+            git commit -m "data: collect news for ${DATE}"
+            git push
+          fi

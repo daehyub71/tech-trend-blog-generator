@@ -1,0 +1,71 @@
+# 뉴스 수집 소스 설정
+sources:
+  hackernews:
+    enabled: true
+    name: "Hacker News"
+    type: "api"
+    base_url: "https://hacker-news.firebaseio.com/v0"
+    max_items: 50
+    language: "en"
+
+  geeknews:
+    enabled: true
+    name: "GeekNews"
+    type: "rss"
+    feed_url: "https://news.hada.io/rss"
+    max_items: 30
+    language: "ko"
+
+  github_trending:
+    enabled: true
+    name: "GitHub Trending"
+    type: "scraping"
+    url: "https://github.com/trending"
+    max_items: 25
+    language: "en"
+    since: "weekly"  # daily, weekly, monthly
+
+  huggingface:
+    enabled: true
+    name: "HuggingFace"
+    type: "api"
+    max_models: 15
+    max_spaces: 10
+    language: "en"
+
+  techcrunch:
+    enabled: true
+    name: "TechCrunch"
+    type: "rss"
+    feed_url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    max_items: 20
+    language: "en"
+
+  yozm:
+    enabled: true
+    name: "요즘IT"
+    type: "rss"
+    feed_url: "https://yozm.wishket.com/magazine/feed/"
+    max_items: 20
+    language: "ko"
+
+  google_trends:
+    enabled: true
+    name: "Google Trends"
+    type: "api"
+    keywords:
+      - "AI"
+      - "LLM"
+      - "machine learning"
+      - "GPT"
+      - "Claude"
+      - "open source AI"
+    geo: "KR"
+    language: "ko"
+
+# 수집 기본 설정
+defaults:
+  collect_days: 7          # 기본 수집 기간 (일)
+  request_timeout: 30      # 요청 타임아웃 (초)
+  retry_count: 3           # 재시도 횟수
+  retry_delay: 2           # 재시도 간격 (초)

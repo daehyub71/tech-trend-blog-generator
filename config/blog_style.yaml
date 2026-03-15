@@ -1,0 +1,48 @@
+# 블로그 스타일 프로필 - dayhyub 블로그 실제 분석 기반
+blog_info:
+  name: "dayhyub 블로그"
+  url: "https://blog.naver.com/dayhyub"
+
+tone:
+  formality: "mixed"           # 정보 전달은 격식, 감상은 캐주얼
+  person: "first"              # "제가", "정리해 드립니다"
+  ending_style: "요체"          # ~습니다, ~는데요, ~하네요
+  humor_level: "low"           # 감탄/흥미 표현 위주 ("무려", "폭발적으로")
+  enthusiasm: true             # 기술에 대한 긍정적 흥미 표현
+
+formatting:
+  use_emoji: false             # 이모지 미사용
+  use_hashtag_inline: true     # 본문 중간에 #해시태그 인라인 삽입
+  use_bold: true               # 소제목/키워드 굵게
+  use_headers: true            # 대분류 헤더 사용
+  paragraph_length: "medium"
+  image_suggestions: true
+
+structure:
+  title_pattern: "[AI 주간 동향] {year}년 {month}월 {week}주차: {keyword1}, {keyword2}, 그리고 {keyword3}"
+  intro_style: "greeting"      # "안녕하세요!" + 주간 요약
+  body_organization: "category_then_company"  # 대분류(모델/하드웨어/도구) → 회사별
+  subsection_format: "company_product"  # "회사: '제품명' 설명"
+  writing_style: "narrative"     # 서술형 설명 (불릿 나열 금지)
+  min_sentences_per_news: 3     # 뉴스 항목당 최소 3문장
+  target_char_count: "3000-4000"  # 목표 분량
+  conclusion_style: "reflection_and_preview"  # 감상 + 다음 주 예고
+  section_divider: ""          # 빈 줄 구분
+
+seo:
+  hashtag_count: 10
+  hashtag_style: "korean"      # 한글 해시태그 위주
+  hashtag_placement: "inline_and_footer"  # 본문 인라인 + 글 하단
+  title_max_length: 60         # 실제 제목이 긴 편
+
+# 실제 블로그 글 샘플 (Few-shot 학습용)
+sample_posts:
+  - title: "[AI 주간 동향] 2026년 2월 2주차: GPT-5.3 스파크, 제미나이 3 딥 씽크, 그리고 앤스로픽의 도약"
+    intro: "안녕하세요! 지난 주는 AI 업계에 정말 굵직한 뉴스들이 쏟아졌습니다. #오픈AI, #구글, #앤스로픽 등 #빅테크 기업들이 경쟁하듯 새로운 모델과 비전을 발표했는데요."
+    sections:
+      - "모델 전쟁: 더 빠르거나, 더 똑똑하거나"
+      - "앤스로픽의 거침없는 확장"
+      - "하드웨어와 비용 혁신: 에이전트 AI의 시대"
+      - "개발자를 위한 도구 & 인프라"
+    conclusion: "2026년 2월은 모델의 지능과 속도, 그리고 이를 뒷받침하는 하드웨어까지 모든 분야가 폭발적으로 성장하는 시기인 것 같습니다. 다음 주에는 또 어떤 놀라운 소식이 기다리고 있을까요?"
+    hashtags: ["#오픈AI", "#구글", "#앤스로픽", "#빅테크", "#AI뉴스", "#AWS"]
